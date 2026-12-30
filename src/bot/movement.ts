@@ -12,6 +12,14 @@ const { Movements } = pathfinderPkg;
  */
 export function configureMovements(bot: Bot): void {
   const m = new Movements(bot) as unknown as Record<string, unknown> & { setMovements?: never };
+  const physics = bot.physics as unknown as {
+    playerHalfWidth: number;
+    playerHeight: number;
+  };
+  // Work around...
+  physics.playerHalfWidth = 0.2999999;
+  physics.playerHeight = 1.7999999;
+
   m.allowSprinting = true;
   m.allowParkour = true;
   m.allow1by1towers = true;
